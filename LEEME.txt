@@ -1,0 +1,34 @@
+MOD NAVIDAD (Fabric 1.21.1)
+
+QUÉ HACE
+- Escudo de Regalo: nunca se rompe, clic derecho empuja mobs (cooldown 20 s) y suena Jingle Bells.
+- Espada de Bastón de Caramelo: 14 de ataque, brillitos y espiral de caramelo al golpear, 15 % de congelar 2 s.
+- Mobs navideños (solo estos 3):
+    Zombie: gorro + barba + bufanda
+    Esqueleto: gorro; sus flechas dejan estela roja/verde y hacen temblar un poco la pantalla al pegarte
+    Creeper: gorro + bufanda
+
+COMPILAR CON GITHUB (sin instalar nada)
+1) Crea un repositorio en github.com (botón "New").
+2) Sube TODO el contenido de esta carpeta, incluida la carpeta oculta ".github".
+   Con git:  git init && git add . && git commit -m "mod navidad" && git branch -M main
+             git remote add origin https://github.com/TU_USUARIO/TU_REPO.git && git push -u origin main
+3) Entra a la pestaña "Actions": se compila solo (tarda unos minutos).
+4) Abre la ejecución terminada y baja "navidad-mod" (abajo, en Artifacts). Dentro está el .jar.
+5) Ponlo en la carpeta mods con Fabric API para 1.21.1.
+Si sale una X roja, abre el paso "Compilar" y mándame el error.
+
+COMPILAR EN TU PC (opcional)
+JDK 21 y:  ./gradlew build   (Windows: gradlew.bat build)  ->  build/libs/navidad-mod-1.0.0.jar
+
+CRAFTEOS (mesa de crafteo)
+Campana (no existe receta normal en el juego):   _ S _ / G G G / G _ G   (S palo, G lingote de oro)
+Escudo:  W V W / Y S Y / W B W   (W lana roja, V tinte verde, Y lingote de oro, S escudo, B campana)
+Espada:  _ H _ / V D R / _ B _   (H hielo compacto, V tinte verde, D espada de diamante, R tinte rojo, B campana)
+
+AJUSTES RÁPIDOS
+- Empuje del escudo: src/main/java/com/navidad/RegaloShieldItem.java
+- Congelar / brillitos: src/main/java/com/navidad/CaramelSwordItem.java
+- Espiral al golpear: src/main/java/com/navidad/SwordSpiral.java
+- Flechas y temblor: src/main/java/com/navidad/XmasArrows.java y client/ScreenShake.java
+- Gorro, barba y bufanda: src/main/java/com/navidad/client/XmasModels.java (+ textura assets/navidad/textures/entity/xmas.png)

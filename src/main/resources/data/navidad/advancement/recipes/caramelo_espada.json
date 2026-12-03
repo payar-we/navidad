@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "tiene_campana": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "minecraft:bell"}]}}
+  },
+  "requirements": [["tiene_campana"]],
+  "rewards": {"recipes": ["navidad:caramelo_espada"]}
+}
