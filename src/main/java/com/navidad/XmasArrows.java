@@ -52,12 +52,13 @@ public final class XmasArrows {
             }
         });
 
-        ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamageTaken, damageTaken, blocked) -> {
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
             if (entity instanceof ServerPlayer jugador
                     && source.getDirectEntity() instanceof AbstractArrow flecha
                     && flecha.getTags().contains(TAG)) {
-                ServerPlayNetworking.send(jugador, new ShakePayload(blocked ? 6 : 10, blocked ? 0.8f : 1.4f));
+                ServerPlayNetworking.send(jugador, new ShakePayload(10, 1.3f));
             }
+            return true;
         });
     }
 
